@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>imgge | صور</title>
+    <!-- استدعاء أيقونات Font Awesome الفخمة -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3, #7028e4, #e206b3);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            padding: 20px;
+        }
+
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 650px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            text-transform: lowercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, #fff, #f3e5f5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.4);
+            padding: 40px 20px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .upload-area:hover {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .upload-area i {
+            font-size: 3.5rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .preview-box {
+            display: none;
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 180px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            object-fit: contain;
+        }
+
+        .select-wrapper {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .select-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7028e4;
+            pointer-events: none;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 12px;
+            background: #ffffff;
+            color: #333333;
+            font-weight: 600;
+            cursor: pointer;
+            appearance: none;
+            outline: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .input-group {
+            display: flex;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 14px 15px;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            color: #555550;
+            font-family: monospace;
+            direction: ltr;
+            background: #f8f9fa;
+        }
+
+        .btn-copy {
+            background: #7028e4;
+            color: #ffffff;
+            border: none;
+            padding: 0 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-copy:hover {
+            background: #5a1cb8;
+        }
+
+        .btn-copy:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>imgge</span>
+        </div>
+
+        <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+            <i class="fa-solid fa-images"></i>
+            <p>اضغط هنا لرفع الصورة</p>
+            <input type="type" id="fileInput" type="file" accept="image/*">
+        </div>
+
+        <div class="preview-box" id="previewBox">
+            <img src="" alt="Preview" class="preview-img" id="previewImg">
+            
+            <div class="select-wrapper">
+                <i class="fa-solid fa-layer-group"></i>
+                <select id="linkType" onchange="generateLink()">
+                    <option value="html">صور المعرض بالكامل html</option>
+                    <option value="url" selected>رابط صورة</option>
+                    <option value="thumb">رابط صورة مصغرة</option>
+                    <option value="large">رابط صورة مكبرة</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="resultLink" readonly>
+                <button class="btn-copy" onclick="copyLink()">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>نسخ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const previewBox = document.getElementById('previewBox');
+        const previewImg = document.getElementById('previewImg');
+        const linkType = document.getElementById('linkType');
+        const resultLink = document.getElementById('resultLink');
+        const copyBtnText = document.querySelector('.btn-copy span');
+        const copyBtnIcon = document.querySelector('.btn-copy i');
+
+        let base64String = "";
+
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    base64String = event.target.result;
+                    previewImg.src = base64String;
+                    previewBox.style.display = 'block';
+                    generateLink();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function generateLink() {
+            if (!base64String) return;
+
+            const selectedValue = linkType.value;
+            
+            if (selectedValue === 'html') {
+                resultLink.value = `<img src="${base64String}" alt="imgge Image" style="max-width:100%; height:auto;">`;
+            } else if (selectedValue === 'url') {
+                resultLink.value = base64String;
+            } else if (selectedValue === 'thumb') {
+                resultLink.value = base64String; 
+                previewImg.style.width = "150px";
+                previewImg.style.height = "auto";
+            } else if (selectedValue === 'large') {
+                resultLink.value = base64String;
+                previewImg.style.width = "100%";
+                previewImg.style.height = "auto";
+            }
+
+            if (selectedValue !== 'thumb' && selectedValue !== 'large') {
+                previewImg.style.width = "";
+                previewImg.style.height = "180px";
+            }
+        }
+
+        function copyLink() {
+            resultLink.select();
+            resultLink.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(resultLink.value);
+
+            copyBtnText.innerText = "تم النسخ";
+            copyBtnIcon.className = "fa-solid fa-check";
+
+            setTimeout(() => {
+                copyBtnText.innerText = "نسخ";
+                copyBtnIcon.className = "fa-regular fa-copy";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
